@@ -505,11 +505,11 @@ public class gui extends JFrame {
 				() -> cardLayout.show(mainContentPanel, "SCAN")));
 
 		bentoGrid.add(createBentoModuleCard(
-				"DISK • MODULE",
-				"SSTF Algorithm",
-				"Shortest seek time first • Jewel Chua",
-				ACCENT_TEAL,
-				() -> cardLayout.show(mainContentPanel, "PLACEHOLDER")));
+        		"DISK • MODULE",
+       			"SSTF Algorithm",
+        		"Shortest seek time first • Jewel Chua",
+        		ACCENT_TEAL,
+        		() -> cardLayout.show(mainContentPanel, "SSTF")));
 
 		bottomSection.add(bentoGrid, BorderLayout.CENTER);
 		body.add(bottomSection, BorderLayout.SOUTH);
