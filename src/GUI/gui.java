@@ -2093,31 +2093,6 @@ public class gui extends JFrame {
 		JOptionPane.showMessageDialog(this, message, "Input Validation Error", JOptionPane.ERROR_MESSAGE);
 	}
 
-	private JPanel createPlaceholderPanel() {
-		JPanel p = new JPanel(new BorderLayout(16, 16));
-		p.setOpaque(false);
-		p.setBorder(new EmptyBorder(20, 28, 22, 28));
-
-		PillButton btnBack = new PillButton("← Back to Overview", BG_SURFACE, BG_PILL, INK_PRIMARY, 10, BORDER_HAIRLINE);
-		btnBack.setPreferredSize(new Dimension(174, 38));
-		btnBack.addActionListener(e -> cardLayout.show(mainContentPanel, "MENU"));
-
-		JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-		top.setOpaque(false);
-		top.add(btnBack);
-
-		RoundedContainer card = new RoundedContainer(18, BG_SURFACE, BORDER_HAIRLINE);
-		card.setLayout(new GridBagLayout());
-		JLabel lbl = new JLabel("Teammate's Module Screen — Connect Main_SJF, Main_PRIO, or Main_SSTF here.");
-		lbl.setFont(new Font("SansSerif", Font.BOLD, 16));
-		lbl.setForeground(INK_SECONDARY);
-		card.add(lbl);
-
-		p.add(top, BorderLayout.NORTH);
-		p.add(card, BorderLayout.CENTER);
-		return p;
-	}
-
 	// =========================================================
 	// 5. PROCEDURAL SCHEDULER RING ARTWORK + UNIFIED 4-MODULE BADGE
 	// =========================================================
