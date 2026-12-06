@@ -15,7 +15,9 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -117,7 +119,7 @@ public class gui extends JFrame {
 	}
 
 	// =========================================================
-	// OVERALL BACKGROUND PANEL (Loads cpu.jpg + Procedural Fallback)
+	// OVERALL BACKGROUND PANEL 
 	// =========================================================
 	private static class CircuitBackgroundPanel extends JPanel {
 		private final BufferedImage bgImage;
@@ -1002,8 +1004,32 @@ public class gui extends JFrame {
 
 	private void loadSjfSampleData() {
 		txtSjfPids.setText("P1, P2, P3, P4");
-		txtSjfArrivals.setText("0, 2, 4, 5");
-		txtSjfBursts.setText("6, 4, 2, 3");
+		txtSjfArrivals.setText(randomNumbers(4, 0, 10));
+		txtSjfBursts.setText(randomNumbers(4, 1, 11));
+	}
+
+	private String randomNumbers(int count, int minInclusive, int maxExclusive) {
+		StringBuilder values = new StringBuilder();
+		for (int i = 0; i < count; i++) {
+			if (i > 0) values.append(", ");
+			values.append(ThreadLocalRandom.current().nextInt(minInclusive, maxExclusive));
+		}
+		return values.toString();
+	}
+
+	private String randomDiskRequests(int count, int diskSize) {
+		List<Integer> cylinders = new ArrayList<>();
+		for (int cylinder = 0; cylinder < diskSize; cylinder++) {
+			cylinders.add(cylinder);
+		}
+		Collections.shuffle(cylinders, ThreadLocalRandom.current());
+
+		StringBuilder requests = new StringBuilder();
+		for (int i = 0; i < count; i++) {
+			if (i > 0) requests.append(", ");
+			requests.append(cylinders.get(i));
+		}
+		return requests.toString();
 	}
 
 	private void clearSjfFields() {
@@ -1369,9 +1395,9 @@ public class gui extends JFrame {
 
 	private void loadPrioSampleData() {
 		txtPrioPids.setText("P1, P2, P3, P4");
-		txtPrioArrivals.setText("0, 1, 2, 4");
-		txtPrioBursts.setText("5, 3, 2, 4");
-		txtPrioPriorities.setText("3, 1, 2, 1");
+		txtPrioArrivals.setText(randomNumbers(4, 0, 10));
+		txtPrioBursts.setText(randomNumbers(4, 1, 11));
+		txtPrioPriorities.setText(randomNumbers(4, 1, 6));
 	}
 
 	private void clearPrioFields() {
@@ -1710,8 +1736,8 @@ public class gui extends JFrame {
 
 	private void loadSstfSampleData() {
 		txtSstfDiskSize.setText("200");
-		txtSstfInitialHead.setText("53");
-		txtSstfRequests.setText("98, 183, 37, 122, 14, 124, 65, 67");
+		txtSstfInitialHead.setText(String.valueOf(ThreadLocalRandom.current().nextInt(200)));
+		txtSstfRequests.setText(randomDiskRequests(8, 200));
 	}
 
 	private void clearSstfFields() {
@@ -2046,9 +2072,9 @@ public class gui extends JFrame {
 
 	private void loadScanSampleData() {
 		txtDiskSize.setText("200");
-		txtInitialHead.setText("53");
-		cmbDirection.setSelectedItem("Right");
-		txtRequests.setText("98, 183, 37, 122, 14, 124, 65, 67, 45, 190, 12, 88, 150, 33, 76, 110, 16, 16, 140, 175");
+		txtInitialHead.setText(String.valueOf(ThreadLocalRandom.current().nextInt(200)));
+		cmbDirection.setSelectedItem(ThreadLocalRandom.current().nextBoolean() ? "Left" : "Right");
+		txtRequests.setText(randomDiskRequests(20, 200));
 	}
 
 	private void clearScanFields() {
