@@ -31,8 +31,8 @@ public class Main_PRIO {
             }
 
             if (bestAvailable == null) {
-                // CPU is idle until the next arrival
                 current = null;
+                ganttOrder.add("IDLE");
                 currentTime++;
                 continue;
             }

@@ -1127,7 +1127,7 @@ public class gui extends JFrame {
 		}
 	}
 
-		private JPanel createPrioPanel() {
+			private JPanel createPrioPanel() {
 		JPanel panel = new JPanel(new BorderLayout(18, 18));
 		panel.setOpaque(false);
 		panel.setBorder(new EmptyBorder(20, 28, 22, 28));
@@ -1474,10 +1474,11 @@ public class gui extends JFrame {
 				int x2 = padX + (int) (((double) end / totalUnits) * availW);
 				int w = Math.max(2, x2 - x1);
 
-				g2.setColor(palette[colorIdx++ % palette.length]);
+				boolean isIdle = "IDLE".equals(pid);
+				g2.setColor(isIdle ? new Color(229, 231, 235) : palette[colorIdx++ % palette.length]);
 				g2.fill(new RoundRectangle2D.Float(x1, barY, w, barH, 8, 8));
 
-				g2.setColor(INK_PRIMARY);
+				g2.setColor(isIdle ? INK_TERTIARY : INK_PRIMARY);
 				g2.draw(new RoundRectangle2D.Float(x1, barY, w, barH, 8, 8));
 
 				String label = pid + " (" + (end - start) + ")";
