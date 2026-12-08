@@ -17,11 +17,18 @@ public class Main_SJF {
         public int completionTime;
         public int turnaroundTime;
         public int waitingTime;
+        public int responseTime;
 
         public Process(String pid, int arrivalTime, int burstTime) {
             this.pid = pid;
             this.arrivalTime = arrivalTime;
             this.burstTime = burstTime;
+        }
+
+        private double avgResponseTime;
+
+        public double getAvgResponseTime() {
+            return avgResponseTime;
         }
     }
 
@@ -43,6 +50,7 @@ public class Main_SJF {
 
     private double avgWaitingTime;
     private double avgTurnaroundTime;
+    private double avgResponseTime;
     private int totalTime;
 
     public Main_SJF(List<Process> inputProcesses) {
@@ -59,6 +67,8 @@ public class Main_SJF {
         avgWaitingTime = 0.0;
         avgTurnaroundTime = 0.0;
         totalTime = 0;
+        avgResponseTime = 0.0;
+        int totalRt = 0;
 
         if (processes.isEmpty()) {
             return;
@@ -90,7 +100,6 @@ public class Main_SJF {
                 continue;
             }
 
-            // Non-preemptive SJF: shortest burst time; tie-break by arrivalTime, then original order
             available.sort(Comparator
                     .comparingInt((Process p) -> p.burstTime)
                     .thenComparingInt(p -> p.arrivalTime)
@@ -110,10 +119,14 @@ public class Main_SJF {
 
             executionOrder.add(chosen);
             ganttChart.add(new GanttBlock(chosen.pid, chosen.startTime, chosen.completionTime));
+
+            chosen.responseTime = chosen.startTime - chosen.arrivalTime;
+            totalRt += chosen.responseTime;
         }
 
         totalTime = currentTime;
         avgWaitingTime = (double) totalWait / processes.size();
+        avgResponseTime = (double) totalRt / processes.size();
         avgTurnaroundTime = (double) totalTat / processes.size();
     }
 
@@ -137,6 +150,10 @@ public class Main_SJF {
         return avgTurnaroundTime;
     }
 
+    public double getAvgResponseTime() {
+        return avgResponseTime;
+    }
+
     public int getTotalTime() {
         return totalTime;
     }
@@ -154,11 +171,12 @@ public class Main_SJF {
 
         System.out.println("Execution Order:");
         for (Process p : sjf.getExecutionOrder()) {
-            System.out.printf("%s | AT=%d BT=%d ST=%d CT=%d TAT=%d WT=%d%n",
+            System.out.printf("%s | AT=%d BT=%d ST=%d CT=%d TAT=%d WT=%d RT=%d%n",
                     p.pid, p.arrivalTime, p.burstTime, p.startTime,
-                    p.completionTime, p.turnaroundTime, p.waitingTime);
+                    p.completionTime, p.turnaroundTime, p.waitingTime, p.responseTime);
         }
         System.out.printf("Avg Waiting Time: %.2f%n", sjf.getAvgWaitingTime());
         System.out.printf("Avg Turnaround Time: %.2f%n", sjf.getAvgTurnaroundTime());
+        System.out.printf("Avg Response Time: %.2f%n", sjf.getAvgResponseTime());
     }
 }

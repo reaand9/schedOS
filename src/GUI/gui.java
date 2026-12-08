@@ -60,6 +60,7 @@ public class gui extends JFrame {
 	private JCheckBox chkPrioPreemptive;
 	private JLabel lblPrioKpiAvgWait;
 	private JLabel lblPrioKpiAvgTat;
+	private JLabel lblPrioKpiAvgRt = new JLabel("—");
 	private JLabel lblPrioKpiTotalTime;
 	private JTextArea txtPrioOutput;
 	private PrioGanttPanel prioGanttPanel;
@@ -982,15 +983,16 @@ public class gui extends JFrame {
 				if (i > 0) sb.append(" -> ");
 				sb.append(order.get(i).pid);
 			}
-			sb.append("\n\nPID    AT    BT    ST    CT    TAT    WT\n");
-			sb.append("---------------------------------------\n");
+			sb.append("\n\nPID    AT    BT    ST    CT    TAT    WT    RT\n");
+			sb.append("----------------------------------------------\n");
 			for (Main_SJF.Process p : sjf.getProcesses()) {
-				sb.append(String.format("%-6s %-5d %-5d %-5d %-5d %-6d %-5d%n",
+				sb.append(String.format("%-6s %-5d %-5d %-5d %-5d %-6d %-5d %-5d%n",
 						p.pid, p.arrivalTime, p.burstTime, p.startTime,
-						p.completionTime, p.turnaroundTime, p.waitingTime));
+						p.completionTime, p.turnaroundTime, p.waitingTime, p.responseTime));
 			}
 			sb.append(String.format("%nAverage Waiting Time    = %.2f%n", sjf.getAvgWaitingTime()));
 			sb.append(String.format("Average Turnaround Time = %.2f%n", sjf.getAvgTurnaroundTime()));
+			sb.append(String.format("Average Response Time   = %.2f%n", sjf.getAvgResponseTime()));
 
 			txtSjfOutput.setText(sb.toString());
 			txtSjfOutput.setCaretPosition(0);
@@ -1350,10 +1352,12 @@ public class gui extends JFrame {
 
 			double totalWait = 0;
 			double totalTat = 0;
+			double totalRt = 0;
 			int maxCt = 0;
 			for (Main_PRIO.ProcessItem p : result.processes) {
 				totalWait += p.waitingTime;
 				totalTat += p.turnaroundTime;
+				totalRt += p.responseTime;
 				if (p.completionTime > maxCt) {
 					maxCt = p.completionTime;
 				}
@@ -1361,9 +1365,10 @@ public class gui extends JFrame {
 			int count = result.processes.size();
 			double avgWait = count > 0 ? totalWait / count : 0;
 			double avgTat = count > 0 ? totalTat / count : 0;
-
+			double avgRt = count > 0 ? totalRt / count : 0;
 			lblPrioKpiAvgWait.setText(String.format("%.2f u", avgWait));
 			lblPrioKpiAvgTat.setText(String.format("%.2f u", avgTat));
+			lblPrioKpiAvgRt.setText(String.format("%.2f u", avgRt));
 			lblPrioKpiTotalTime.setText(maxCt + " u");
 
 			StringBuilder sb = new StringBuilder();
@@ -1373,16 +1378,16 @@ public class gui extends JFrame {
 				if (i > 0) sb.append(" -> ");
 				sb.append(result.ganttOrder.get(i));
 			}
-			sb.append("\n\nPID    AT    BT    PRIO  ST    CT    TAT   WT\n");
+			sb.append("\n\nPID    AT    BT    PRIO  ST    CT    TAT   WT    RT\n");
 			sb.append("----------------------------------------------\n");
 			for (Main_PRIO.ProcessItem p : result.processes) {
-				sb.append(String.format("%-6s %-5d %-5d %-5d %-5d %-5d %-5d %-5d%n",
+				sb.append(String.format("%-6s %-5d %-5d %-5d %-5d %-5d %-5d %-5d %-5d%n",
 						p.pid, p.arrivalTime, p.burstTime, p.priority,
-						p.startTime, p.completionTime, p.turnaroundTime, p.waitingTime));
+						p.startTime, p.completionTime, p.turnaroundTime, p.waitingTime, p.responseTime));
 			}
 			sb.append(String.format("%nAverage Waiting Time    = %.2f%n", avgWait));
 			sb.append(String.format("Average Turnaround Time = %.2f%n", avgTat));
-
+			sb.append(String.format("Average Response Time   = %.2f%n", avgRt));
 			txtPrioOutput.setText(sb.toString());
 			txtPrioOutput.setCaretPosition(0);
 

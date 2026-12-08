@@ -47,6 +47,7 @@ public class Main_PRIO {
 
             if (current.startTime == -1) {
                 current.startTime = currentTime;
+                current.responseTime = currentTime - current.arrivalTime;
             }
 
             // Record execution step (1 unit)
@@ -88,6 +89,7 @@ public class Main_PRIO {
         public int completionTime;
         public int turnaroundTime;
         public int waitingTime;
+        public int responseTime;
 
         public ProcessItem(String pid, int arrivalTime, int burstTime, int priority) {
             this.pid = pid;
